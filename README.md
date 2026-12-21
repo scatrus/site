@@ -16,15 +16,15 @@ Para rodar localmente:
 ```bash
 # Clone o repositório
 git clone https://github.com/scatrus/site.git
-cd seurepositorio
+cd site
 # Abra o index.html no navegador
 ```
 
 ## 📁 Estrutura
 - `index.html` — Página principal
-- `assets/img/` — Imagens de fundo e perfil
-- `css/` — Estilos customizados
-- `js/` — Scripts de interação
+- `assets/css/main.css` — Estilos customizados
+- `assets/js/main.js` — Scripts de interação
+- `assets/img/` — Imagens de fundo, perfil e favicon
 
 ## ✨ Tecnologias
 - [Tailwind CSS](https://tailwindcss.com/) (CDN)

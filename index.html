@@ -3,12 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ademar G. C. Jr.</title>
+    <title>Ademar G. C. Jr. — Portfólio</title>
+    <meta name="description" content="Portfólio de Ademar G. C. Jr., servidor público federal no Ifes – Campus Aracruz e desenvolvedor web (Django, HTML, CSS e JavaScript), com foco em interfaces acessíveis, automação e integração de APIs." />
+    <meta name="theme-color" content="#10b981" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ademar G. C. Jr. — Portfólio" />
+    <meta property="og:description" content="Desenvolvedor web e servidor público federal no Ifes – Campus Aracruz. Interfaces modernas, acessíveis e responsivas, automação e integração de APIs." />
+    <meta property="og:url" content="https://scatrus.github.io/site/" />
+    <meta property="og:image" content="https://scatrus.github.io/site/assets/img/foto.JPG" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      // Aplica o tema salvo antes da pintura para não piscar o tema errado
+      (function() {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="assets/main.css">
-    <link rel="stylesheet" href="assets/css/header.css">
-    <script src="assets/main.js" defer></script>
-    <script src="assets/js/header.js" defer></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              base: '#f8fafc',
+              darkbg: '#0f172a',
+              darktext: '#d1fae5'
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/main.js" defer></script>
   </head>
   <body class="relative bg-base dark:bg-darkbg text-gray-800 dark:text-darktext transition-colors duration-300">
 
@@ -18,7 +48,7 @@
     <!-- Menu lateral flutuante (desktop) -->
     <aside class="fixed top-1/2 left-2 md:left-4 -translate-y-1/2 z-50 flex flex-col items-center space-y-3">
       <nav class="flex flex-col items-center space-y-3 bg-white/90 dark:bg-black/70 rounded-2xl shadow-lg px-2 py-3 md:bg-transparent md:dark:bg-transparent md:shadow-none md:px-0 md:py-0 border border-emerald-100 dark:border-emerald-900">
-        <button id="theme-toggle" class="bg-white/80 dark:bg-black/60 border border-emerald-200 dark:border-emerald-800 rounded-full p-2 shadow-lg hover:scale-110 transition-all" title="Alternar tema">
+        <button id="theme-toggle" type="button" aria-label="Alternar tema claro/escuro" aria-pressed="false" class="bg-white/80 dark:bg-black/60 border border-emerald-200 dark:border-emerald-800 rounded-full p-2 shadow-lg hover:scale-110 transition-all" title="Alternar tema">
           <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-500 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.07l-.71.71M21 12h-1M4 12H3m16.66 5.66l-.71-.71M4.05 4.93l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
           <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-400 hidden dark:inline" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" /></svg>
         </button>
@@ -47,7 +77,7 @@
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 01-8 0m8 0a4 4 0 00-8 0m8 0V8a4 4 0 00-8 0v4m8 0v4a4 4 0 01-8 0v-4" /></svg>
         <span>Contato</span>
       </a>
-      <button id="mobile-theme-toggle" title="Alternar tema">
+      <button id="mobile-theme-toggle" type="button" aria-label="Alternar tema claro/escuro" aria-pressed="false" title="Alternar tema">
         <svg id="icon-sun-mobile" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.07l-.71.71M21 12h-1M4 12H3m16.66 5.66l-.71-.71M4.05 4.93l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
         <svg id="icon-moon-mobile" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" /></svg>
         <span>Tema</span>
@@ -55,7 +85,7 @@
     </nav>
 
     <!-- Botão voltar ao topo -->
-    <a id="top-btn" href="#topo" class="fixed bottom-6 right-4 md:right-6 bg-emerald-600 text-white p-3 rounded-full shadow-xl hover:bg-emerald-700 transition transform hover:scale-110 z-50" title="Voltar ao topo">
+    <a id="top-btn" aria-label="Voltar ao topo" href="#topo" class="fixed bottom-6 right-4 md:right-6 bg-emerald-600 text-white p-3 rounded-full shadow-xl hover:bg-emerald-700 transition transform hover:scale-110 z-50" title="Voltar ao topo">
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" /></svg>
     </a>
 
@@ -78,7 +108,7 @@
       <section id="sobre" class="min-h-screen flex flex-col justify-center items-center text-center px-6 py-16 md:py-24 bg-white/70 dark:bg-black/60 backdrop-blur-md shadow-lg border-b border-emerald-100 dark:border-emerald-900">
         <h2 class="text-3xl md:text-4xl font-bold mb-6 text-emerald-700 dark:text-emerald-400">Sobre</h2>
         <div class="flex flex-col md:flex-row items-center gap-10">
-          <img src="assets/img/foto.JPG" alt="Foto de perfil" class="w-40 h-40 object-cover rounded-full border-4 border-emerald-500 shadow-lg">
+          <img src="assets/img/foto.JPG" alt="Foto de Ademar G. C. Jr." width="480" height="480" loading="lazy" class="w-40 h-40 object-cover rounded-full border-4 border-emerald-500 shadow-lg">
           <div>
             <p class="leading-relaxed text-justify text-gray-800 dark:text-gray-200">
               Sou servidor público federal no Ifes – Campus Aracruz, atuando na área de registros acadêmicos e desenvolvimento de soluções digitais.<br><br>
@@ -93,39 +123,39 @@
         <h2 class="text-3xl md:text-4xl font-bold mb-6 text-emerald-700 dark:text-emerald-400">Habilidades</h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 w-full max-w-3xl mx-auto">
           <div class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-5">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" class="w-10 h-10 mb-2">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" aria-hidden="true" class="w-10 h-10 mb-2">
             <span class="font-semibold dark:text-emerald-200">HTML5</span>
           </div>
           <div class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-5">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" class="w-10 h-10 mb-2">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" aria-hidden="true" class="w-10 h-10 mb-2">
             <span class="font-semibold dark:text-emerald-200">CSS3</span>
           </div>
           <div class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-5">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="w-10 h-10 mb-2">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" aria-hidden="true" class="w-10 h-10 mb-2">
             <span class="font-semibold dark:text-emerald-200">JavaScript</span>
           </div>
           <div class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-5">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="w-10 h-10 mb-2">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" aria-hidden="true" class="w-10 h-10 mb-2">
             <span class="font-semibold dark:text-emerald-200">React</span>
           </div>
           <div class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-5">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="w-10 h-10 mb-2">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" aria-hidden="true" class="w-10 h-10 mb-2">
             <span class="font-semibold dark:text-emerald-200">Python</span>
           </div>
           <div class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-5">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django" class="w-10 h-10 mb-2 bg-white rounded">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django" aria-hidden="true" class="w-10 h-10 mb-2 bg-white rounded">
             <span class="font-semibold dark:text-emerald-200">Django</span>
           </div>
           <div class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-5">
-            <img src="https://img.icons8.com/external-outline-juicy-fish/60/10b981/external-api-coding-and-development-outline-outline-juicy-fish.png" alt="APIs REST" class="w-10 h-10 mb-2">
+            <img src="https://img.icons8.com/external-outline-juicy-fish/60/10b981/external-api-coding-and-development-outline-outline-juicy-fish.png" alt="APIs REST" aria-hidden="true" class="w-10 h-10 mb-2">
             <span class="font-semibold dark:text-emerald-200">APIs REST</span>
           </div>
           <div class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-5">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="w-10 h-10 mb-2">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" aria-hidden="true" class="w-10 h-10 mb-2">
             <span class="font-semibold dark:text-emerald-200">Git</span>
           </div>
           <div class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-5">
-            <img src="https://img.icons8.com/ios-filled/50/10b981/design--v1.png" alt="UI/UX" class="w-10 h-10 mb-2">
+            <img src="https://img.icons8.com/ios-filled/50/10b981/design--v1.png" alt="UI/UX" aria-hidden="true" class="w-10 h-10 mb-2">
             <span class="font-semibold dark:text-emerald-200">UI/UX</span>
           </div>
         </div>
@@ -137,8 +167,8 @@
             <h3 class="text-lg font-bold mb-2">Musical Notes</h3>
             <p>Site para estudo musical com player integrado e layout responsivo.</p>
             <div class="mt-4 flex gap-3">
-              <a href="https://musical-notes.netlify.app" class="text-emerald-500 font-semibold" target="_blank">Ver Projeto</a>
-              <a href="https://github.com/scatrus/music-notes" class="text-emerald-500 font-semibold" target="_blank">GitHub</a>
+              <a href="https://musical-notes.netlify.app" class="text-emerald-500 font-semibold" target="_blank" rel="noopener noreferrer">Ver Projeto</a>
+              <a href="https://github.com/scatrus/music-notes" class="text-emerald-500 font-semibold" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
           </div>
 
@@ -152,8 +182,24 @@
             <h3 class="text-lg font-bold mb-2">Portfólio Minimalista</h3>
             <p>Portfólio pessoal com microinterações e design centrado no conteúdo.</p>
             <div class="mt-4 flex gap-3">
-              <a href="#" class="text-emerald-500 font-semibold" target="_blank">Ver Projeto</a>
-              <a href="https://github.com/scatrus/site" class="text-emerald-500 font-semibold" target="_blank">GitHub</a>
+              <a href="https://scatrus.github.io/site/" class="text-emerald-500 font-semibold" target="_blank" rel="noopener noreferrer">Ver Projeto</a>
+              <a href="https://github.com/scatrus/site" class="text-emerald-500 font-semibold" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-gray-900 p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700">
+            <h3 class="text-lg font-bold mb-2">Gerador de Documentos SIPAC</h3>
+            <p>Automação em Python com Playwright para cadastro de documentos administrativos no SIPAC do Ifes, eliminando etapas repetitivas do fluxo de trabalho.</p>
+            <div class="mt-4 flex gap-3">
+              <a href="https://github.com/scatrus/gerador-doc-sipac" class="text-emerald-500 font-semibold" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-gray-900 p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700">
+            <h3 class="text-lg font-bold mb-2">Jogo da Velha</h3>
+            <p>Jogo da velha para dois jogadores em Dart/Flutter, com verificação automática de vitória e empate.</p>
+            <div class="mt-4 flex gap-3">
+              <a href="https://github.com/scatrus/jogo-da-velha-bernardo" class="text-emerald-500 font-semibold" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
           </div>
         </div>
@@ -161,20 +207,20 @@
       <section id="contato" class="min-h-screen flex flex-col justify-center items-center text-center px-6 py-16 md:py-24 bg-white/95 dark:bg-black/30 backdrop-blur-md shadow-lg">
         <h2 class="text-3xl md:text-4xl font-bold mb-6 text-emerald-700 dark:text-emerald-400">Contato</h2>
         <div class="flex flex-wrap justify-center gap-8 mt-8">
-          <a href="https://wa.me/5527997164474" target="_blank" class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-6 w-44 hover:scale-105 transition">
-            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp" class="w-10 h-10 mb-2" style="filter: invert(38%) sepia(98%) saturate(749%) hue-rotate(88deg) brightness(95%) contrast(92%);">
+          <a href="https://wa.me/5527997164474" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-6 w-44 hover:scale-105 transition">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp" aria-hidden="true" class="w-10 h-10 mb-2" style="filter: invert(38%) sepia(98%) saturate(749%) hue-rotate(88deg) brightness(95%) contrast(92%);">
             <span class="font-semibold">WhatsApp</span>
           </a>
-          <a href="mailto:ademarcandeias@gmail.com" target="_blank" class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-6 w-44 hover:scale-105 transition">
-            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg" alt="E-mail" class="w-10 h-10 mb-2" style="filter: invert(38%) sepia(98%) saturate(749%) hue-rotate(88deg) brightness(95%) contrast(92%);">
+          <a href="mailto:ademarcandeias@gmail.com" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-6 w-44 hover:scale-105 transition">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg" alt="E-mail" aria-hidden="true" class="w-10 h-10 mb-2" style="filter: invert(38%) sepia(98%) saturate(749%) hue-rotate(88deg) brightness(95%) contrast(92%);">
             <span class="font-semibold">E-mail</span>
           </a>
-          <a href="https://github.com/scatrus" target="_blank" class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-6 w-44 hover:scale-105 transition">
-            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" class="w-10 h-10 mb-2" style="filter: invert(38%) sepia(98%) saturate(749%) hue-rotate(88deg) brightness(95%) contrast(92%);">
+          <a href="https://github.com/scatrus" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-6 w-44 hover:scale-105 transition">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" aria-hidden="true" class="w-10 h-10 mb-2" style="filter: invert(38%) sepia(98%) saturate(749%) hue-rotate(88deg) brightness(95%) contrast(92%);">
             <span class="font-semibold">GitHub</span>
           </a>
-          <a href="https://linkedin.com/in/ademarcandeias" target="_blank" class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-6 w-44 hover:scale-105 transition">
-            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn" class="w-10 h-10 mb-2" style="filter: invert(38%) sepia(98%) saturate(749%) hue-rotate(88deg) brightness(95%) contrast(92%);">
+          <a href="https://linkedin.com/in/ademarcandeias" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center bg-white/90 dark:bg-black/40 rounded-xl shadow p-6 w-44 hover:scale-105 transition">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn" aria-hidden="true" class="w-10 h-10 mb-2" style="filter: invert(38%) sepia(98%) saturate(749%) hue-rotate(88deg) brightness(95%) contrast(92%);">
             <span class="font-semibold">LinkedIn</span>
           </a>
         </div>
@@ -183,7 +229,7 @@
 
     <!-- Footer -->
     <footer class="text-center text-xs md:text-sm opacity-70 py-6 px-4">
-      &copy; 2025 Ademar G. C. Jr. Todos os direitos reservados.
+      &copy; <span id="ano">2025</span> Ademar G. C. Jr. Todos os direitos reservados.
     </footer>
   </body>
 </html>

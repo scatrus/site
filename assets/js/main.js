@@ -1,59 +1,71 @@
-// Tema
-const toggle = document.getElementById('theme-toggle');
-const html = document.documentElement;
-const iconSun = document.getElementById('icon-sun');
-const iconMoon = document.getElementById('icon-moon');
-function updateIcons() {
-  if (html.classList.contains('dark')) {
-    iconSun.classList.add('hidden');
-    iconMoon.classList.remove('hidden');
-  } else {
-    iconSun.classList.remove('hidden');
-    iconMoon.classList.add('hidden');
+// Tema claro/escuro (a imagem de fundo é trocada pelo CSS)
+(function() {
+  const toggles = [document.getElementById('theme-toggle'),
+                   document.getElementById('mobile-theme-toggle')].filter(Boolean);
+  const html = document.documentElement;
+  const icons = {
+    sun: [document.getElementById('icon-sun'), document.getElementById('icon-sun-mobile')],
+    moon: [document.getElementById('icon-moon'), document.getElementById('icon-moon-mobile')]
+  };
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function applyTheme(dark) {
+    html.classList.toggle('dark', dark);
+    icons.sun.forEach(el => el && el.classList.toggle('hidden', dark));
+    icons.moon.forEach(el => el && el.classList.toggle('hidden', !dark));
+    toggles.forEach(btn => btn.setAttribute('aria-pressed', String(dark)));
   }
-}
-if (toggle) {
-  toggle.addEventListener('click', () => {
-    html.classList.toggle('dark');
-    localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
-    updateIcons();
+
+  // Escolha salva tem prioridade; sem ela, segue o sistema
+  const saved = localStorage.getItem('theme');
+  applyTheme(saved ? saved === 'dark' : systemDark.matches);
+
+  toggles.forEach(btn => btn.addEventListener('click', () => {
+    const dark = !html.classList.contains('dark');
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+    applyTheme(dark);
+  }));
+
+  systemDark.addEventListener('change', e => {
+    if (!localStorage.getItem('theme')) applyTheme(e.matches);
   });
-  if (localStorage.getItem('theme') === 'dark') {
-    html.classList.add('dark');
-  }
-  updateIcons();
-}
+})();
 
 // Scroll progress bar
-const progressBar = document.getElementById('scroll-progress');
-window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY;
-  const docHeight = document.body.scrollHeight - window.innerHeight;
-  const scrollPercent = (scrollTop / docHeight) * 100;
-  progressBar.style.width = scrollPercent + '%';
-});
+(function() {
+  const progressBar = document.getElementById('scroll-progress');
+  if (!progressBar) return;
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    progressBar.style.width = scrollPercent + '%';
+  });
+})();
 
 // Efeito de transição nas seções
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('animate-fadeIn', 'opacity-100', 'translate-y-0');
-      entry.target.classList.remove('opacity-0', 'translate-y-8');
-    } else {
-      entry.target.classList.remove('animate-fadeIn', 'opacity-100', 'translate-y-0');
-      entry.target.classList.add('opacity-0', 'translate-y-8');
-    }
-  });
-}, { threshold: 0.2 });
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-fadeIn', 'opacity-100', 'translate-y-0');
+        entry.target.classList.remove('opacity-0', 'translate-y-8');
+      } else {
+        entry.target.classList.remove('animate-fadeIn', 'opacity-100', 'translate-y-0');
+        entry.target.classList.add('opacity-0', 'translate-y-8');
+      }
+    });
+  }, { threshold: 0.2 });
 
-document.querySelectorAll('main > section').forEach(section => {
-  section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
-  observer.observe(section);
-});
+  document.querySelectorAll('main > section').forEach(section => {
+    section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+    observer.observe(section);
+  });
+})();
 
 // Efeito de partículas animadas
 const canvas = document.getElementById('particles-bg');
-if (canvas) {
+if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const ctx = canvas.getContext('2d');
   let particles = [];
   const colors = ['#10b981', '#06b6d4', '#fbbf24', '#fff'];
@@ -146,3 +158,7 @@ if (typedText) {
   }
   typeEffect();
 }
+
+// Ano atual no rodapé
+const anoEl = document.getElementById('ano');
+if (anoEl) anoEl.textContent = new Date().getFullYear();
